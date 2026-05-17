@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стальной Вектор — Запчасти для грузовых автомобилей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: #F4F5F8;
+      color: #111118;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.70);
+      border-radius: 999px;
+      padding: 10px 10px 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+      transition: box-shadow 0.4s cubic-bezier(0.32,0.72,0,1);
+      white-space: nowrap;
+    }
+    .nav.scrolled { box-shadow: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.8); }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      color: #111118;
+      margin-right: 12px;
+    }
+    .nav-logo span { color: #8090A8; }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4A5668;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+    .nav-link:hover { color: #111118; background: rgba(0,0,0,0.05); }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: #1D2B3A;
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 999px;
+      margin-left: 8px;
+      transition: all 0.2s cubic-bezier(0.32,0.72,0,1);
+    }
+    .nav-cta:hover { background: #2B3F58; transform: translateY(-1px); }
+    .nav-cta:active { transform: scale(0.98); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        108deg,
+        rgba(12,18,28,0.90) 0%,
+        rgba(12,18,28,0.72) 38%,
+        rgba(12,18,28,0.32) 68%,
+        rgba(12,18,28,0.10) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 120px 7vw 160px;
+      max-width: 660px;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+    .hero-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7EC8FF;
+      flex-shrink: 0;
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+    }
+    .hero-title .dim { color: rgba(255,255,255,0.48); }
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 17px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.62);
+      margin-bottom: 40px;
+      max-width: 460px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #111118;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.32,0.72,0,1);
+      letter-spacing: -0.01em;
+    }
+    .btn-solid:hover { background: #EEF0F3; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+    .btn-solid:active { transform: scale(0.98); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.88);
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      transition: all 0.25s cubic-bezier(0.32,0.72,0,1);
+      letter-spacing: -0.01em;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); }
+    .btn-ghost:active { transform: scale(0.98); }
+    .hero-stats {
+      position: absolute;
+      bottom: 44px;
+      left: 7vw;
+      z-index: 10;
+      display: flex;
+      gap: 0;
+    }
+    .hero-stat {
+      padding: 0 36px 0 0;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      margin-right: 36px;
+    }
+    .hero-stat:last-child { border-right: none; padding: 0; margin: 0; }
+    .hero-stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      display: block;
+    }
+    .hero-stat-lbl {
+      font-size: 11px;
+      color: rgba(255,255,255,0.48);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: #FFFFFF;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 56px;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-size: 13px;
+      font-weight: 700;
+      color: #C8D0DA;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION SHELL ── */
+    .sec { padding: 96px 7vw; }
+    .sec-sm { padding: 64px 7vw; }
+    .sec-dark { background: #141B27; }
+    .sec-white { background: #FFFFFF; }
+    .sec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ECEEF3;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      color: #637585;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-tag-dark { background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.50); }
+    .sec-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: #111118;
+    }
+    .sec-title-white { color: #FFFFFF; }
+    .sec-sub {
+      font-size: 16px;
+      color: #7A8898;
+      line-height: 1.65;
+      max-width: 480px;
+      margin-top: 10px;
+    }
+
+    /* ── CATEGORIES BENTO ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 52px;
+    }
+    .cat-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.32,0.72,0,1);
+      text-decoration: none;
+      color: inherit;
+    }
+    .cat-card:hover {
+      border-color: rgba(0,0,0,0.11);
+      box-shadow: 0 24px 48px -16px rgba(0,0,0,0.11);
+      transform: translateY(-4px);
+    }
+    .cat-card:active { transform: scale(0.98); }
+    .cat-icon {
+      width: 48px;
+      height: 48px;
+      background: #F4F5F8;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #364050;
+      transition: background 0.3s;
+    }
+    .cat-card:hover .cat-icon { background: #ECEEF3; }
+    .cat-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #111118;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+    }
+    .cat-desc {
+      font-size: 13px;
+      color: #8A98A8;
+      line-height: 1.55;
+    }
+    .cat-footer {
+      display: flex;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .cat-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6A7888;
+    }
+    .cat-arrow {
+      margin-left: auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #F0F2F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #364050;
+      transition: all 0.25s cubic-bezier(0.32,0.72,0,1);
+    }
+    .cat-card:hover .cat-arrow {
+      background: #1D2B3A;
+      color: #FFFFFF;
+      transform: translateX(2px) translateY(-1px);
+    }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(0,0,0,0.07);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .stat-cell {
+      background: #FFFFFF;
+      padding: 40px 32px;
+    }
+    .stat-val {
+      font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      color: #111118;
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 14px;
+      color: #8A98A8;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    /* ── FEATURES ── */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+      margin-top: 52px;
+    }
+    .feat-card {
+      background: #1A2434;
+      padding: 40px;
+      transition: background 0.3s;
+    }
+    .feat-card:hover { background: #1F2C40; }
+    .feat-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: rgba(255,255,255,0.80);
+      margin-bottom: 20px;
+    }
+    .feat-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .feat-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+
+    /* ── CTA CARD ── */
+    .cta-card {
+      background: #1D2B3A;
+      border-radius: 28px;
+      padding: 68px 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -40px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      pointer-events: none;
+    }
+    .cta-card::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: 140px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.025);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .cta-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.48);
+      line-height: 1.65;
+      margin-top: 10px;
+      max-width: 380px;
+    }
+    .cta-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-input {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-family: 'Outfit', sans-serif;
+      color: #FFFFFF;
+      width: 230px;
+      outline: none;
+      transition: all 0.25s;
+    }
+    .cta-input::placeholder { color: rgba(255,255,255,0.35); }
+    .cta-input:focus { border-color: rgba(255,255,255,0.30); background: rgba(255,255,255,0.12); }
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #111118;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.32,0.72,0,1);
+      white-space: nowrap;
+    }
+    .btn-white:hover { background: #EEF0F3; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+    .btn-white:active { transform: scale(0.98); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0E141F;
+      padding: 64px 7vw 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .footer-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.75;
+      max-width: 240px;
+    }
+    .footer-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.80);
+      text-decoration: none;
+      margin-top: 18px;
+      transition: color 0.2s;
+    }
+    .footer-phone:hover { color: #FFFFFF; }
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.30);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .footer-link {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: #FFFFFF; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.25);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-legal a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.55); }
+
+    /* ── MAP ── */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .map-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .map-info-card {
+      background: #F4F5F8;
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .map-info-icon {
+      width: 48px;
+      height: 48px;
+      background: #FFFFFF;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #364050;
+      flex-shrink: 0;
+    }
+    .map-info-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9AA5B4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .map-info-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111118;
+      line-height: 1.5;
+    }
+    .map-route-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1D2B3A;
+      color: #FFFFFF;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-top: 4px;
+      transition: all 0.25s cubic-bezier(0.32,0.72,0,1);
+    }
+    .map-route-btn:hover { background: #2B3F58; transform: translateY(-1px); }
+    .map-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.07);
+    }
+    @media (max-width: 900px) {
+      .map-layout { grid-template-columns: 1fr; height: auto; }
+      .map-frame { height: 260px; }
+      .map-info { flex-direction: column; }
+    }
+
+    /* ── HERO SEARCH ── */
+    .hero-search {
+      margin-top: 36px;
+    }
+    .hero-search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 6px 6px 6px 20px;
+      gap: 10px;
+      max-width: 520px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .hero-search-box:focus-within {
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.14);
+    }
+    .hero-search-icon {
+      font-size: 18px;
+      color: rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+    .hero-search-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: #FFFFFF;
+      min-width: 0;
+    }
+    .hero-search-input::placeholder { color: rgba(255,255,255,0.38); }
+    .hero-search-btn {
+      background: #FFFFFF;
+      color: #111118;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.22s cubic-bezier(0.32,0.72,0,1);
+    }
+    .hero-search-btn:hover { background: #EEF0F3; transform: translateY(-1px); }
+    .hero-search-btn:active { transform: scale(0.98); }
+    .hero-search-hints {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .hero-search-hints span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+    }
+    .hint-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.2s;
+    }
+    .hint-chip:hover {
+      background: rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.85);
+      border-color: rgba(255,255,255,0.25);
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,15,25,0.60);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0.32,0.72,0,1);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal {
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 52px 48px 44px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.22);
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.32,0.72,0,1);
+      position: relative;
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-icon {
+      width: 72px;
+      height: 72px;
+      background: #EAF6EE;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #27AE60;
+      margin: 0 auto 24px;
+    }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #111118;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .modal-sub {
+      font-size: 15px;
+      color: #7A8898;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F4F5F8;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #364050;
+      margin-bottom: 28px;
+    }
+    .modal-badge i { color: #27AE60; font-size: 16px; }
+    .modal-close {
+      width: 100%;
+      background: #1D2B3A;
+      color: #FFFFFF;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.32,0.72,0,1);
+    }
+    .modal-close:hover { background: #2B3F58; transform: translateY(-1px); }
+    .modal-close:active { transform: scale(0.98); }
+    .modal-x {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #F0F2F6;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #637585;
+      transition: all 0.2s;
+    }
+    .modal-x:hover { background: #E4E6EB; color: #111118; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.65s cubic-bezier(0.32,0.72,0,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-link { display: none; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-card { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
+      .cta-form { flex-direction: column; align-items: stretch; width: 100%; }
+      .cta-input { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; bottom: 32px; }
+      .hero-stat { border-right: none; padding: 0; margin-right: 20px; }
+      .sec { padding: 64px 5vw; }
+      .hero-search-box { flex-wrap: wrap; border-radius: 20px; padding: 12px 16px; gap: 8px; }
+      .hero-search-btn { width: 100%; justify-content: center; border-radius: 12px; }
+      .modal { padding: 40px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="nav" id="mainNav">
+    <span class="nav-logo">Стальной <span>Вектор</span></span>
+    <a href="#catalog" class="nav-link">Каталог</a>
+    <a href="#about" class="nav-link">О компании</a>
+    <a href="#delivery" class="nav-link">Доставка</a>
+    <a href="#contact" class="nav-link">Контакты</a>
+    <a href="tel:+78001234567" class="nav-cta">+7 800 123-45-67</a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="hf_20260511_123822_f2cd86f8-d82f-4a6d-9d05-7bef443662a0.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-chip">
+        <span class="hero-chip-dot"></span>
+        Надёжные поставки с 2009 года
+      </div>
+
+      <h1 class="hero-title">
+        Купить<br>запчасти<br><span class="dim">для грузовых авто</span>
+      </h1>
+
+      <p class="hero-sub">
+        Более 50 000 наименований оригинальных и сертифицированных запчастей. Доставка по всей России за 1–3 дня.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-solid">
+          Смотреть каталог
+          <i class="ri-arrow-right-line"></i>
+        </a>
+        <a href="tel:+78001234567" class="btn-ghost">
+          <i class="ri-phone-line"></i>
+          Позвонить нам
+        </a>
+      </div>
+
+      <div class="hero-search">
+        <div class="hero-search-box">
+          <i class="ri-search-line hero-search-icon"></i>
+          <input
+            type="text"
+            id="articleInput"
+            class="hero-search-input"
+            placeholder="Введите артикул или VIN-код..."
+            autocomplete="off"
+          >
+          <button class="hero-search-btn" onclick="handleArticleSearch()">
+            Найти деталь
+          </button>
+        </div>
+        <div class="hero-search-hints">
+          <span>Например:</span>
+          <button class="hint-chip" onclick="fillArticle('740.1000402')">740.1000402</button>
+          <button class="hint-chip" onclick="fillArticle('A0014209561')">A0014209561</button>
+          <button class="hint-chip" onclick="fillArticle('1521690')">1521690</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-val">15+</span>
+        <span class="hero-stat-lbl">лет на рынке</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">50K+</span>
+        <span class="hero-stat-lbl">позиций в наличии</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">2K+</span>
+        <span class="hero-stat-lbl">клиентов по России</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">1–3</span>
+        <span class="hero-stat-lbl">дня — доставка</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BRANDS MARQUEE ── -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">KAMAZ</span>
+      <span class="marquee-item">MAN</span>
+      <span class="marquee-item">VOLVO</span>
+      <span class="marquee-item">MERCEDES-BENZ</span>
+      <span class="marquee-item">SCANIA</span>
+      <span class="marquee-item">DAF</span>
+      <span class="marquee-item">RENAULT TRUCKS</span>
+      <span class="marquee-item">IVECO</span>
+      <span class="marquee-item">MAZ</span>
+      <span class="marquee-item">URAL</span>
+      <span class="marquee-item">ZIL</span>
+      <span class="marquee-item">HYUNDAI</span>
+      <span class="marquee-item">KAMAZ</span>
+      <span class="marquee-item">MAN</span>
+      <span class="marquee-item">VOLVO</span>
+      <span class="marquee-item">MERCEDES-BENZ</span>
+      <span class="marquee-item">SCANIA</span>
+      <span class="marquee-item">DAF</span>
+      <span class="marquee-item">RENAULT TRUCKS</span>
+      <span class="marquee-item">IVECO</span>
+      <span class="marquee-item">MAZ</span>
+      <span class="marquee-item">URAL</span>
+      <span class="marquee-item">ZIL</span>
+      <span class="marquee-item">HYUNDAI</span>
+    </div>
+  </div>
+
+  <!-- ── CATEGORIES ── -->
+  <section class="sec sec-white" id="catalog">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+      <div>
+        <div class="sec-tag reveal">Каталог запчастей</div>
+        <h2 class="sec-title reveal">Найдите нужную<br>деталь быстро</h2>
+        <p class="sec-sub reveal">Широкий ассортимент оригинальных и аналоговых запчастей для всех марок грузовиков</p>
+      </div>
+      <a href="#" style="font-size:14px;font-weight:600;color:#4A5668;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;" class="reveal">
+        Весь каталог <i class="ri-arrow-right-line"></i>
+      </a>
+    </div>
+
+    <div class="cat-grid">
+      <a class="cat-card reveal" href="#">
+        <div class="cat-icon"><i class="ri-settings-3-line"></i></div>
+        <div class="cat-name">Двигатель и КПП</div>
+        <div class="cat-desc">Блоки цилиндров, поршни, клапаны, прокладки, масляные фильтры</div>
+        <div class="cat-footer">
+          <span class="cat-count">12 400 позиций</span>
+          <div class="cat-arrow"><i class="ri-arrow-right-line"></i></div>
+        </div>
+      </a>
+
+      <a class="cat-card reveal delay-1" href="#">
+        <div class="cat-icon"><i class="ri-steering-2-line"></i></div>
+        <div class="cat-name">Ходовая часть</div>
+        <div class="cat-desc">Рессоры, амортизаторы, рулевые тяги, ступицы, подшипники</div>
+        <div class="cat-footer">
+          <span class="cat-count">8 750 позиций</span>
+          <div class="cat-arrow"><i class="ri-arrow-right-line"></i></div>
+        </div>
+      </a>
+
+      <a class="cat-card reveal delay-2" href="#">
+        <div class="cat-icon"><i class="ri-record-circle-line"></i></div>
+        <div class="cat-name">Тормозная система</div>
+        <div class="cat-desc">Колодки, диски, суппорты, цилиндры, тормозные шланги</div>
+        <div class="cat-footer">
+          <span class="cat-count">6 320 позиций</span>
+          <div class="cat-arrow"><i class="ri-arrow-right-line"></i></div>
+        </div>
+      </a>
+
+      <a class="cat-card reveal delay-1" href="#">
+        <div class="cat-icon"><i class="ri-flashlight-line"></i></div>
+        <div class="cat-name">Электрооборудование</div>
+        <div class="cat-desc">Генераторы, стартеры, датчики, реле, проводка, аккумуляторы</div>
+        <div class="cat-footer">
+          <span class="cat-count">9 180 позиций</span>
+          <div class="cat-arrow"><i class="ri-arrow-right-line"></i></div>
+        </div>
+      </a>
+
+      <a class="cat-card reveal delay-2" href="#">
+        <div class="cat-icon"><i class="ri-car-line"></i></div>
+        <div class="cat-name">Кузов и кабина</div>
+        <div class="cat-desc">Двери, капоты, бамперы, крылья, стёкла, зеркала, уплотнители</div>
+        <div class="cat-footer">
+          <span class="cat-count">7 640 позиций</span>
+          <div class="cat-arrow"><i class="ri-arrow-right-line"></i></div>
+        </div>
+      </a>
+
+      <a class="cat-card reveal delay-3" href="#">
+        <div class="cat-icon"><i class="ri-git-merge-line"></i></div>
+        <div class="cat-name">Трансмиссия</div>
+        <div class="cat-desc">Карданные валы, муфты, сцепления, редукторы, полуоси</div>
+        <div class="cat-footer">
+          <span class="cat-count">5 890 позиций</span>
+          <div class="cat-arrow"><i class="ri-arrow-right-line"></i></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <section class="sec-sm" id="about" style="padding-left:7vw;padding-right:7vw;background:#F4F5F8;">
+    <div class="stats-grid">
+      <div class="stat-cell reveal">
+        <div class="stat-val">15+</div>
+        <div class="stat-lbl">лет опыта<br>на рынке</div>
+      </div>
+      <div class="stat-cell reveal delay-1">
+        <div class="stat-val">50K</div>
+        <div class="stat-lbl">наименований<br>в наличии</div>
+      </div>
+      <div class="stat-cell reveal delay-2">
+        <div class="stat-val">2K+</div>
+        <div class="stat-lbl">постоянных<br>клиентов</div>
+      </div>
+      <div class="stat-cell reveal delay-3">
+        <div class="stat-val">97%</div>
+        <div class="stat-lbl">клиентов<br>возвращаются</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="sec sec-dark" id="delivery">
+    <div class="sec-tag sec-tag-dark reveal">Наши преимущества</div>
+    <h2 class="sec-title sec-title-white reveal">Почему выбирают<br>Стальной Вектор</h2>
+
+    <div class="feat-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon"><i class="ri-shield-check-line"></i></div>
+        <div class="feat-title">Оригинальные запчасти с сертификатами</div>
+        <div class="feat-desc">Работаем только с проверенными поставщиками. Каждая запчасть сопровождается сертификатом соответствия и гарантией производителя.</div>
+      </div>
+
+      <div class="feat-card reveal delay-1">
+        <div class="feat-icon"><i class="ri-truck-line"></i></div>
+        <div class="feat-title">Доставка за 1–3 рабочих дня</div>
+        <div class="feat-desc">Отправляем в день заказа при наличии на складе. Работаем со всеми ведущими транспортными компаниями по России и СНГ.</div>
+      </div>
+
+      <div class="feat-card reveal delay-2">
+        <div class="feat-icon"><i class="ri-refresh-line"></i></div>
+        <div class="feat-title">Гарантия возврата 30 дней</div>
+        <div class="feat-desc">Если запчасть не подошла или оказалась ненадлежащего качества — вернём деньги в течение 30 дней без лишних вопросов.</div>
+      </div>
+
+      <div class="feat-card reveal delay-3">
+        <div class="feat-icon"><i class="ri-customer-service-2-line"></i></div>
+        <div class="feat-title">Экспертная консультация ежедневно</div>
+        <div class="feat-desc">Специалисты помогут подобрать деталь по VIN-коду, артикулу или описанию. Консультируем с 9:00 до 18:00 без выходных.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="sec" id="contact">
+    <div class="cta-card reveal">
+      <div>
+        <h2 class="cta-title">Не нашли нужную деталь?</h2>
+        <p class="cta-sub">Оставьте номер и наш специалист подберёт запчасть по вашим параметрам в течение 2 часов</p>
+      </div>
+      <div class="cta-form">
+        <input type="tel" class="cta-input" id="phoneInput" placeholder="+7 (___) ___-__-__">
+        <button class="btn-white" onclick="handleSubmit()">
+          Получить консультацию
+          <i class="ri-arrow-right-line"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MAP ── -->
+  <section class="sec sec-white" id="map" style="padding-bottom:140px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px;">
+      <div>
+        <div class="sec-tag reveal">Наш адрес</div>
+        <h2 class="sec-title reveal">Приезжайте к нам</h2>
+        <p class="sec-sub reveal">Самовывоз доступен ежедневно, без предварительного звонка</p>
+      </div>
+    </div>
+
+    <div class="map-layout">
+      <div class="map-info reveal">
+        <div class="map-info-card">
+          <div class="map-info-icon"><i class="ri-map-pin-2-line"></i></div>
+          <div>
+            <div class="map-info-label">Адрес</div>
+            <div class="map-info-val">Объездная дорога, 5/2<br>Миасс, Челябинская область, 456300</div>
+          </div>
+        </div>
+        <div class="map-info-card">
+          <div class="map-info-icon"><i class="ri-time-line"></i></div>
+          <div>
+            <div class="map-info-label">Режим работы</div>
+            <div class="map-info-val">Пн–Пт: 9:00–18:00<br>Сб–Вс: 10:00–16:00</div>
+          </div>
+        </div>
+        <div class="map-info-card">
+          <div class="map-info-icon"><i class="ri-phone-line"></i></div>
+          <div>
+            <div class="map-info-label">Телефон</div>
+            <div class="map-info-val"><a href="tel:+78001234567" style="color:inherit;text-decoration:none;">+7 800 123-45-67</a></div>
+          </div>
+        </div>
+        <a href="https://yandex.ru/maps/?pt=60.12048,55.075171&z=16" target="_blank" rel="noopener" class="map-route-btn">
+          <i class="ri-navigation-line"></i>
+          Построить маршрут
+        </a>
+      </div>
+
+      <div class="map-frame reveal delay-1">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?ll=60.12048%2C55.075171&z=16&pt=60.12048%2C55.075171,pm2rdl"
+          width="100%"
+          height="100%"
+          frameborder="0"
+          allowfullscreen
+          style="border:0;display:block;"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Стальной Вектор</div>
+        <p class="footer-desc">Надёжный поставщик оригинальных и сертифицированных запчастей для грузовых автомобилей с 2009 года.</p>
+        <a href="tel:+78001234567" class="footer-phone">
+          <i class="ri-phone-line"></i>
+          +7 800 123-45-67
+        </a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Каталог</div>
+        <a href="#" class="footer-link">Двигатель и КПП</a>
+        <a href="#" class="footer-link">Ходовая часть</a>
+        <a href="#" class="footer-link">Тормозная система</a>
+        <a href="#" class="footer-link">Электрооборудование</a>
+        <a href="#" class="footer-link">Кузов и кабина</a>
+        <a href="#" class="footer-link">Трансмиссия</a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Компания</div>
+        <a href="#" class="footer-link">О нас</a>
+        <a href="#" class="footer-link">Доставка и оплата</a>
+        <a href="#" class="footer-link">Гарантии</a>
+        <a href="#" class="footer-link">Партнёрам</a>
+        <a href="#" class="footer-link">Контакты</a>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Контакты</div>
+        <a href="mailto:info@steel-vector.ru" class="footer-link">info@steel-vector.ru</a>
+        <span class="footer-link" style="cursor:default;">Объездная дорога, 5/2, Миасс</span>
+        <span class="footer-link" style="cursor:default;">Пн–Пт: 9:00–18:00</span>
+        <span class="footer-link" style="cursor:default;">Сб–Вс: 10:00–16:00</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Стальной Вектор. Все права защищены.</p>
+      <div class="footer-legal">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Условия использования</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── SEARCH MODAL ── -->
+  <div class="modal-overlay" id="searchModal" onclick="closeSearchModal(event)">
+    <div class="modal">
+      <button class="modal-x" onclick="closeSearchModalDirect()"><i class="ri-close-line"></i></button>
+      <div class="modal-icon" style="background:#EEF3FA;color:#1D2B3A;"><i class="ri-search-2-line"></i></div>
+      <h3 class="modal-title">Ищем деталь</h3>
+      <p class="modal-sub">Артикул <strong id="searchArticleDisplay"></strong> передан нашему специалисту</p>
+      <div class="modal-badge">
+        <i class="ri-time-line"></i>
+        Подберём и озвучим цену за 15 минут
+      </div>
+      <p style="font-size:13px;color:#A0AABB;margin-bottom:20px;">Оставьте номер, и мы сами свяжемся с вами с результатом</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="tel" id="searchPhoneInput" class="cta-input" placeholder="+7 (___) ___-__-__" style="flex:1;background:#F4F5F8;border-color:rgba(0,0,0,0.10);color:#111118;">
+        <button class="modal-close" style="width:auto;padding:14px 20px;white-space:nowrap;" onclick="submitSearchRequest()">Жду звонка</button>
+      </div>
+      <button style="width:100%;background:none;border:none;font-family:'Outfit',sans-serif;font-size:14px;color:#8A98A8;cursor:pointer;padding:4px;" onclick="closeSearchModalDirect()">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="successModal" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-x" onclick="closeModalDirect()"><i class="ri-close-line"></i></button>
+      <div class="modal-icon"><i class="ri-phone-fill"></i></div>
+      <h3 class="modal-title">Заявка принята!</h3>
+      <p class="modal-sub">Наш специалист свяжется с вами по номеру <strong id="modalPhone"></strong></p>
+      <div class="modal-badge">
+        <i class="ri-time-line"></i>
+        Перезвоним в течение 15 минут
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">Отлично, жду звонка</button>
+    </div>
+  </div>
+
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    // Scroll reveal via IntersectionObserver
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Phone mask
+    const phoneInput = document.getElementById('phoneInput');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        let d = this.value.replace(/\D/g, '');
+        if (d.startsWith('7') || d.startsWith('8')) d = d.slice(1);
+        let out = '+7';
+        if (d.length > 0) out += ' (' + d.slice(0, 3);
+        if (d.length >= 3) out += ') ' + d.slice(3, 6);
+        if (d.length >= 6) out += '-' + d.slice(6, 8);
+        if (d.length >= 8) out += '-' + d.slice(8, 10);
+        this.value = out;
+      });
+    }
+
+    // CTA submit
+    function handleSubmit() {
+      const val = phoneInput ? phoneInput.value : '';
+      if (val.replace(/\D/g, '').length < 11) {
+        phoneInput.style.borderColor = 'rgba(255,100,100,0.5)';
+        phoneInput.focus();
+        setTimeout(() => { phoneInput.style.borderColor = ''; }, 1800);
+        return;
+      }
+      document.getElementById('modalPhone').textContent = val;
+      document.getElementById('successModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (phoneInput) phoneInput.value = '';
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('successModal')) closeModalDirect();
+    }
+
+    function closeModalDirect() {
+      document.getElementById('successModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeModalDirect(); closeSearchModalDirect(); }
+    });
+
+    // Article search
+    const articleInput = document.getElementById('articleInput');
+    const searchPhoneInput = document.getElementById('searchPhoneInput');
+
+    if (articleInput) {
+      articleInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleArticleSearch();
+      });
+    }
+
+    if (searchPhoneInput) {
+      searchPhoneInput.addEventListener('input', function () {
+        let d = this.value.replace(/\D/g, '');
+        if (d.startsWith('7') || d.startsWith('8')) d = d.slice(1);
+        let out = '+7';
+        if (d.length > 0) out += ' (' + d.slice(0, 3);
+        if (d.length >= 3) out += ') ' + d.slice(3, 6);
+        if (d.length >= 6) out += '-' + d.slice(6, 8);
+        if (d.length >= 8) out += '-' + d.slice(8, 10);
+        this.value = out;
+      });
+    }
+
+    function fillArticle(val) {
+      if (articleInput) { articleInput.value = val; articleInput.focus(); }
+    }
+
+    function handleArticleSearch() {
+      const val = articleInput ? articleInput.value.trim() : '';
+      if (!val) {
+        articleInput.style.color = 'rgba(255,120,120,0.9)';
+        articleInput.placeholder = 'Введите артикул или VIN...';
+        setTimeout(() => { articleInput.style.color = ''; }, 1500);
+        articleInput.focus();
+        return;
+      }
+      document.getElementById('searchArticleDisplay').textContent = val;
+      document.getElementById('searchModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (articleInput) articleInput.value = '';
+    }
+
+    function submitSearchRequest() {
+      const val = searchPhoneInput ? searchPhoneInput.value : '';
+      if (val.replace(/\D/g, '').length < 11) {
+        searchPhoneInput.style.borderColor = 'rgba(255,100,100,0.5)';
+        searchPhoneInput.focus();
+        setTimeout(() => { searchPhoneInput.style.borderColor = ''; }, 1800);
+        return;
+      }
+      closeSearchModalDirect();
+      document.getElementById('modalPhone').textContent = val;
+      document.getElementById('successModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (searchPhoneInput) searchPhoneInput.value = '';
+    }
+
+    function closeSearchModal(e) {
+      if (e.target === document.getElementById('searchModal')) closeSearchModalDirect();
+    }
+
+    function closeSearchModalDirect() {
+      document.getElementById('searchModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+</body>
+</html>
